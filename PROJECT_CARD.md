@@ -6,10 +6,10 @@ Team name: CODE UNITED
 
 | Name | GitHub username |
 |------|-----------------|
-| Member 1 | |Anes Kita|
-| Member 2 | |Leonardo Radani|
-| Member 3 | |Gervin Brojka|
-| Member 4 | |Klevis Hamiti|
+| Anes Kita | |anes123|
+| Leonardo Radani | |123|
+| Gervin Brojka| |1234|
+| Klevis Hamiti | |12345|
 
 Repository: https://github.com/anesk123/CODEUNITED
 
@@ -57,7 +57,7 @@ The final program will allow users to edit and remove teams and players and disp
 
 | Member | The part they build first |
 |--------|---------------------------|
-| Anes |  |Person and Player classes |
+| Anes   |Person and Player classes |
 | Leonardo | Coach and Team classes |
 | Gervin | Match class |
 | Klevis | League class and console menu |
