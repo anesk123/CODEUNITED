@@ -7,7 +7,7 @@ Team name: CODE UNITED
 | Name | GitHub username |
 |------|-----------------|
 | Anes Kita | anes123|
-| Leonardo Radani  |123|
+| Leonardo Radani  |nardi12345|
 | Gervin Brojka| 1234|
 | Klevis Hamiti  |12345|
 
