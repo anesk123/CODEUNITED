@@ -6,10 +6,10 @@ Team name: CODE UNITED
 
 | Name | GitHub username |
 |------|-----------------|
-| Member 1 | |
-| Member 2 | |
-| Member 3 | |
-| Member 4 | |
+| Member 1 | |Anes Kita
+| Member 2 | |Leonardo Radani
+| Member 3 | |Gervin Brojka
+| Member 4 | |Klevis Hamiti
 
 Repository: https://github.com/anesk123/CODEUNITED
 
@@ -36,9 +36,9 @@ The Football console displays the menu and handles user input.
 
 ## Relationships
 
-- Hierarchy: Not specified in the project document.
-- Owns a list: Team stores its players.
-- Enum: Not specified in the project document.
+- Hierarchy: Player and Coach are types of Person.
+- Owns a list: League keeps all the teams and matches.
+- Enum: Position gives players four choices : GOALKEEPER, MKIDFIELDER and FORWARD.
 
 ## Menu
 
@@ -57,7 +57,7 @@ The final program will allow users to edit and remove teams and players and disp
 
 | Member | The part they build first |
 |--------|---------------------------|
-| Member 1 | Person and Player classes |
-| Member 2 | Coach and Team classes |
-| Member 3 | Match class |
-| Member 4 | League class and console menu |
+| Anes |  |Person and Player classes |
+| Leonardo | Coach and Team classes |
+| Gervin | Match class |
+| Klevis | League class and console menu |
