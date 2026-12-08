@@ -6,10 +6,10 @@ Team name: CODE UNITED
 
 | Name | GitHub username |
 |------|-----------------|
-| Anes Kita | |anes123|
-| Leonardo Radani | |123|
-| Gervin Brojka| |1234|
-| Klevis Hamiti | |12345|
+| Anes Kita | anes123|
+| Leonardo Radani  |123|
+| Gervin Brojka| 1234|
+| Klevis Hamiti  |12345|
 
 Repository: https://github.com/anesk123/CODEUNITED
 
