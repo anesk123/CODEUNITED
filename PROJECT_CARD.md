@@ -8,7 +8,7 @@ Team name: CODE UNITED
 |------|-----------------|
 | Anes Kita | anes123|
 | Leonardo Radani  |nardi12345|
-| Gervin Brojka| 1234|
+| Gervin Brojka| GervinBr|
 | Klevis Hamiti  |12345|
 
 Repository: https://github.com/anesk123/CODEUNITED
