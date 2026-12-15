@@ -1,0 +1,104 @@
+import java.util.ArrayList;
+import java.util.List;
+
+public class Team {
+    private String name;
+    private String city;
+    private Coach coach;
+    private List<Player> players;
+
+    // League stats
+    private int played;
+    private int wins;
+    private int draws;
+    private int losses;
+    private int goalsFor;
+    private int goalsAgainst;
+
+    public Team(String name, String city, Coach coach) {
+        this.name = name;
+        this.city = city;
+        this.coach = coach;
+        this.players = new ArrayList<>();
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
+    }
+
+    public Coach getCoach() {
+        return coach;
+    }
+
+    public void setCoach(Coach coach) {
+        this.coach = coach;
+    }
+
+    public List<Player> getPlayers() {
+        return players;
+    }
+
+    public void addPlayer(Player player) {
+        players.add(player);
+    }
+
+    public boolean removePlayer(String playerId) {
+        return players.removeIf(p -> p.getId().equalsIgnoreCase(playerId));
+    }
+
+    public Player findPlayerById(String playerId) {
+        for (Player p : players) {
+            if (p.getId().equalsIgnoreCase(playerId)) {
+                return p;
+            }
+        }
+        return null;
+    }
+
+    public void recordMatchResult(int scored, int conceded) {
+        played++;
+        goalsFor += scored;
+        goalsAgainst += conceded;
+
+        if (scored > conceded) {
+            wins++;
+        } else if (scored == conceded) {
+            draws++;
+        } else {
+            losses++;
+        }
+    }
+
+    public int getPoints() {
+        return (wins * 3) + draws;
+    }
+
+    public int getGoalDifference() {
+        return goalsFor - goalsAgainst;
+    }
+
+    public int getPlayed() { return played; }
+    public int getWins() { return wins; }
+    public int getDraws() { return draws; }
+    public int getLosses() { return losses; }
+    public int getGoalsFor() { return goalsFor; }
+    public int getGoalsAgainst() { return goalsAgainst; }
+
+    @Override
+    public String toString() {
+        String coachInfo = (coach != null) ? coach.getName() : "No Coach";
+        return name + " (" + city + ") | Coach: " + coachInfo + " | Squad size: " + players.size();
+    }
+}
