@@ -1,0 +1,21 @@
+public class Coach extends Person {
+    private int yearsOfExperience;
+
+    public Coach(String id, String name, int age, int yearsOfExperience) {
+        super(id, name, age);
+        this.yearsOfExperience = yearsOfExperience;
+    }
+
+    public int getYearsOfExperience() {
+        return yearsOfExperience;
+    }
+
+    public void setYearsOfExperience(int yearsOfExperience) {
+        this.yearsOfExperience = yearsOfExperience;
+    }
+
+    @Override
+    public String toString() {
+        return "Coach " + getName() + " (Age: " + getAge() + ", Exp: " + yearsOfExperience + " yrs)";
+    }
+}
