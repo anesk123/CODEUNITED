@@ -1,0 +1,372 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        League league = new League("CodeUnited League");
+        boolean running = true;
+
+        while (running) {
+            System.out.println("\n--- FOOTBALL LEAGUE MENU ---");
+            System.out.println("1. Add a new team");
+            System.out.println("2. Add a player to a team");
+            System.out.println("3. Create a match and enter the result");
+            System.out.println("4. Display the league standings");
+            System.out.println("0. Exit");
+            System.out.print("Choose an option: ");
+
+            String choice = scanner.nextLine();
+
+            switch (choice) {
+                case "1":
+                    System.out.print("Enter team name: ");
+                    String teamName = scanner.nextLine();
+                    // Adjust constructor arguments to match Leonardo's Team class
+                    Team newTeam = new Team(teamName);
+                    league.addTeam(newTeam);
+                    break;
+
+                case "2":
+                    System.out.print("Enter the team name: ");
+                    String targetTeam = scanner.nextLine();
+                    
+                    if (league.findTeamByName(targetTeam) == null) {
+                        System.out.println("Team not found. Create the team first.");
+                        break;
+                    }
+
+                    System.out.print("Enter player name: ");
+                    String playerName = scanner.nextLine();
+                    System.out.print("Enter player age: ");
+                    int age = Integer.parseInt(scanner.nextLine());
+                    System.out.print("Enter player position: ");
+                    String position = scanner.nextLine();
+
+                    // Adjust constructor arguments to match Anes's Player class
+                    Player newPlayer = new Player(playerName, age, position);
+                    league.addPlayerToTeam(targetTeam, newPlayer);
+                    break;
+
+                case "3":
+                    System.out.print("Enter home team name: ");
+                    String homeName = scanner.nextLine();
+                    Team homeTeam = league.findTeamByName(homeName);
+
+                    System.out.print("Enter away team name: ");
+                    String awayName = scanner.nextLine();
+                    Team awayTeam = league.findTeamByName(awayName);
+
+                    if (homeTeam == null || awayTeam == null) {
+                        System.out.println("One or both teams do not exist in the league.");
+                        break;
+                    }
+                    if (homeTeam == awayTeam) {
+                        System.out.println("A team cannot play against itself.");
+                        break;
+                    }
+
+                    System.out.print("Enter " + homeTeam.getName() + " goals: ");
+                    int homeGoals = Integer.parseInt(scanner.nextLine());
+                    System.out.print("Enter " + awayTeam.getName() + " goals: ");
+                    int awayGoals = Integer.parseInt(scanner.nextLine());
+
+                    // Adjust constructor/methods to match Gervin's Match class
+                    Match match = new Match(homeTeam, awayTeam, homeGoals, awayGoals);
+                    league.addMatch(match);
+                    break;
+
+                case "4":
+                    league.displayStandings();
+                    break;
+
+                case "0":
+                    running = false;
+                    System.out.println("Exiting program...");
+                    break;
+
+                default:
+                    System.out.println("Invalid option. Please try again.");
+            }
+        }
+
+        scanner.close();
+  import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        League league = new League("CodeUnited League");
+        boolean running = true;
+
+        while (running) {
+            System.out.println("\n--- FOOTBALL LEAGUE MENU ---");
+            System.out.println("1. Add a new team");
+            System.out.println("2. Add a player to a team");
+            System.out.println("3. Create a match and enter the result");
+            System.out.println("4. Display the league standings");
+            System.out.println("0. Exit");
+            System.out.print("Choose an option: ");
+
+            String choice = scanner.nextLine();
+
+            switch (choice) {
+                case "1":
+                    System.out.print("Enter team name: ");
+                    String teamName = scanner.nextLine();
+                    // Adjust constructor arguments to match Leonardo's Team class
+                    Team newTeam = new Team(teamName);
+                    league.addTeam(newTeam);
+                    break;
+
+                case "2":
+                    System.out.print("Enter the team name: ");
+                    String targetTeam = scanner.nextLine();
+                    
+                    if (league.findTeamByName(targetTeam) == null) {
+                        System.out.println("Team not found. Create the team first.");
+                        break;
+                    }
+
+                    System.out.print("Enter player name: ");
+                    String playerName = scanner.nextLine();
+                    System.out.print("Enter player age: ");
+                    int age = Integer.parseInt(scanner.nextLine());
+                    System.out.print("Enter player position: ");
+                    String position = scanner.nextLine();
+
+                    // Adjust constructor arguments to match Anes's Player class
+                    Player newPlayer = new Player(playerName, age, position);
+                    league.addPlayerToTeam(targetTeam, newPlayer);
+                    break;
+
+                case "3":
+                    System.out.print("Enter home team name: ");
+                    String homeName = scanner.nextLine();
+                    Team homeTeam = league.findTeamByName(homeName);
+
+                    System.out.print("Enter away team name: ");
+                    String awayName = scanner.nextLine();
+                    Team awayTeam = league.findTeamByName(awayName);
+
+                    if (homeTeam == null || awayTeam == null) {
+                        System.out.println("One or both teams do not exist in the league.");
+                        break;
+                    }
+                    if (homeTeam == awayTeam) {
+                        System.out.println("A team cannot play against itself.");
+                        break;
+                    }
+
+                    System.out.print("Enter " + homeTeam.getName() + " goals: ");
+                    int homeGoals = Integer.parseInt(scanner.nextLine());
+                    System.out.print("Enter " + awayTeam.getName() + " goals: ");
+                    int awayGoals = Integer.parseInt(scanner.nextLine());
+
+                    // Adjust constructor/methods to match Gervin's Match class
+                    Match match = new Match(homeTeam, awayTeam, homeGoals, awayGoals);
+                    league.addMatch(match);
+                    break;
+
+                case "4":
+                    league.displayStandings();
+                    break;
+
+                case "0":
+                    running = false;
+                    System.out.println("Exiting program...");
+                    break;
+
+                default:
+                    System.out.println("Invalid option. Please try again.");
+            }
+        }
+
+        scanner.close();
+    }
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        League league = new League("CodeUnited League");
+        boolean running = true;
+
+        while (running) {
+            System.out.println("\n--- FOOTBALL LEAGUE MENU ---");
+            System.out.println("1. Add a new team");
+            System.out.println("2. Add a player to a team");
+            System.out.println("3. Create a match and enter the result");
+            System.out.println("4. Display the league standings");
+            System.out.println("0. Exit");
+            System.out.print("Choose an option: ");
+
+            String choice = scanner.nextLine();
+
+            switch (choice) {
+                case "1":
+                    System.out.print("Enter team name: ");
+                    String teamName = scanner.nextLine();
+                    // Adjust constructor arguments to match Leonardo's Team class
+                    Team newTeam = new Team(teamName);
+                    league.addTeam(newTeam);
+                    break;
+
+                case "2":
+                    System.out.print("Enter the team name: ");
+                    String targetTeam = scanner.nextLine();
+                    
+                    if (league.findTeamByName(targetTeam) == null) {
+                        System.out.println("Team not found. Create the team first.");
+                        break;
+                    }
+
+                    System.out.print("Enter player name: ");
+                    String playerName = scanner.nextLine();
+                    System.out.print("Enter player age: ");
+                    int age = Integer.parseInt(scanner.nextLine());
+                    System.out.print("Enter player position: ");
+                    String position = scanner.nextLine();
+
+                    // Adjust constructor arguments to match Anes's Player class
+                    Player newPlayer = new Player(playerName, age, position);
+                    league.addPlayerToTeam(targetTeam, newPlayer);
+                    break;
+
+                case "3":
+                    System.out.print("Enter home team name: ");
+                    String homeName = scanner.nextLine();
+                    Team homeTeam = league.findTeamByName(homeName);
+
+                    System.out.print("Enter away team name: ");
+                    String awayName = scanner.nextLine();
+                    Team awayTeam = league.findTeamByName(awayName);
+
+                    if (homeTeam == null || awayTeam == null) {
+                        System.out.println("One or both teams do not exist in the league.");
+                        break;
+                    }
+                    if (homeTeam == awayTeam) {
+                        System.out.println("A team cannot play against itself.");
+                        break;
+                    }
+
+                    System.out.print("Enter " + homeTeam.getName() + " goals: ");
+                    int homeGoals = Integer.parseInt(scanner.nextLine());
+                    System.out.print("Enter " + awayTeam.getName() + " goals: ");
+                    int awayGoals = Integer.parseInt(scanner.nextLine());
+
+                    // Adjust constructor/methods to match Gervin's Match class
+                    Match match = new Match(homeTeam, awayTeam, homeGoals, awayGoals);
+                    league.addMatch(match);
+                    break;
+
+                case "4":
+                    league.displayStandings();
+                    break;
+
+                case "0":
+                    running = false;
+                    System.out.println("Exiting program...");
+                    break;
+
+                default:
+                    System.out.println("Invalid option. Please try again.");
+            }
+        }
+
+        scanner.close();
+    }
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        League league = new League("CodeUnited League");
+        boolean running = true;
+
+        while (running) {
+            System.out.println("\n--- FOOTBALL LEAGUE MENU ---");
+            System.out.println("1. Add a new team");
+            System.out.println("2. Add a player to a team");
+            System.out.println("3. Create a match and enter the result");
+            System.out.println("4. Display the league standings");
+            System.out.println("0. Exit");
+            System.out.print("Choose an option: ");
+
+            String choice = scanner.nextLine();
+
+            switch (choice) {
+                case "1":
+                    System.out.print("Enter team name: ");
+                    String teamName = scanner.nextLine();
+                    // Adjust constructor arguments to match Leonardo's Team class
+                    Team newTeam = new Team(teamName);
+                    league.addTeam(newTeam);
+                    break;
+
+                case "2":
+                    System.out.print("Enter the team name: ");
+                    String targetTeam = scanner.nextLine();
+                    
+                    if (league.findTeamByName(targetTeam) == null) {
+                        System.out.println("Team not found. Create the team first.");
+                        break;
+                    }
+
+                    System.out.print("Enter player name: ");
+                    String playerName = scanner.nextLine();
+                    System.out.print("Enter player age: ");
+                    int age = Integer.parseInt(scanner.nextLine());
+                    System.out.print("Enter player position: ");
+                    String position = scanner.nextLine();
+
+                    // Adjust constructor arguments to match Anes's Player class
+                    Player newPlayer = new Player(playerName, age, position);
+                    league.addPlayerToTeam(targetTeam, newPlayer);
+                    break;
+
+                case "3":
+                    System.out.print("Enter home team name: ");
+                    String homeName = scanner.nextLine();
+                    Team homeTeam = league.findTeamByName(homeName);
+
+                    System.out.print("Enter away team name: ");
+                    String awayName = scanner.nextLine();
+                    Team awayTeam = league.findTeamByName(awayName);
+
+                    if (homeTeam == null || awayTeam == null) {
+                        System.out.println("One or both teams do not exist in the league.");
+                        break;
+                    }
+                    if (homeTeam == awayTeam) {
+                        System.out.println("A team cannot play against itself.");
+                        break;
+                    }
+
+                    System.out.print("Enter " + homeTeam.getName() + " goals: ");
+                    int homeGoals = Integer.parseInt(scanner.nextLine());
+                    System.out.print("Enter " + awayTeam.getName() + " goals: ");
+                    int awayGoals = Integer.parseInt(scanner.nextLine());
+
+                    // Adjust constructor/methods to match Gervin's Match class
+                    Match match = new Match(homeTeam, awayTeam, homeGoals, awayGoals);
+                    league.addMatch(match);
+                    break;
+
+                case "4":
+                    league.displayStandings();
+                    break;
+
+                case "0":
+                    running = false;
+                    System.out.println("Exiting program...");
+                    break;
+
+                default:
+                    System.out.println("Invalid option. Please try again.");
+            }
+        }
+
+        scanner.close();
+    }
+}
