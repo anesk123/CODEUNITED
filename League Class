@@ -1,0 +1,83 @@
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
+public class League {
+    private String leagueName;
+    private List<Team> teams;
+    private List<Match> matches;
+
+    public League(String leagueName) {
+        this.leagueName = leagueName;
+        this.teams = new ArrayList<>();
+        this.matches = new ArrayList<>();
+    }
+
+    // 1. Add a new team
+    public void addTeam(Team team) {
+        if (findTeamByName(team.getName()) != null) {
+            System.out.println("A team with that name already exists.");
+            return;
+        }
+        teams.add(team);
+        System.out.println("Team '" + team.getName() + "' added to " + leagueName + ".");
+    }
+
+    // Helper method to locate a team by name (case-insensitive)
+    public Team findTeamByName(String name) {
+        for (Team team : teams) {
+            if (team.getName().equalsIgnoreCase(name.trim())) {
+                return team;
+            }
+        }
+        return null;
+    }
+
+    // 2. Add a player to a team
+    public boolean addPlayerToTeam(String teamName, Player player) {
+        Team team = findTeamByName(teamName);
+        if (team == null) {
+            System.out.println("Team '" + teamName + "' not found.");
+            return false;
+        }
+        team.addPlayer(player); // Assumes Team has an addPlayer(Player) method
+        System.out.println("Player " + player.getName() + " added to " + team.getName() + ".");
+        return true;
+    }
+
+    // 3. Record a match
+    public void addMatch(Match match) {
+        matches.add(match);
+        System.out.println("Match recorded successfully.");
+    }
+
+    // 4. Display the league standings
+    public void displayStandings() {
+        if (teams.isEmpty()) {
+            System.out.println("No teams in the league yet.");
+            return;
+        }
+
+        // Sort teams by points descending (assumes Team has getPoints())
+        List<Team> sortedTeams = new ArrayList<>(teams);
+        sortedTeams.sort(Comparator.comparingInt(Team::getPoints).reversed());
+
+        System.out.println("\n=== " + leagueName.toUpperCase() + " STANDINGS ===");
+        System.out.printf("%-4s %-20s %-10s%n", "Pos", "Team", "Points");
+        System.out.println("------------------------------------");
+
+        int position = 1;
+        for (Team team : sortedTeams) {
+            System.out.printf("%-4d %-20s %-10d%n", position++, team.getName(), team.getPoints());
+        }
+        System.out.println("------------------------------------\n");
+    }
+
+    public List<Team> getTeams() {
+        return teams;
+    }
+
+    public List<Match> getMatches() {
+        return matches;
+    }
+}
